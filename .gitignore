@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+output/
+outputs/
+checkpoints/
+*.pth
+*.pth.tar
+*.ckpt

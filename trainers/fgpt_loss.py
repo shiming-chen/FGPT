@@ -9,30 +9,22 @@ class VisionTextInteractionLoss(nn.Module):
 
 
 class KnowledgeGuidedLoss(nn.Module):
-    
     def __init__(self, mode="cosine"):
         super().__init__()
         assert mode in ["cosine", "mse"], f"Unknown mode: {mode}"
         self.mode = mode
-        
-    def forward(self, learned_features, zeroshot_features):
-           
-        if self.mode == "cosine":
-                                                                         
+    def forward(self, learned_features, zeroshot_features):       
+        if self.mode == "cosine":                                                                 
             learned_features = F.normalize(learned_features, p=2, dim=-1)
             zeroshot_features = F.normalize(zeroshot_features, p=2, dim=-1)
             cos_sim = F.cosine_similarity(learned_features, zeroshot_features, dim=-1)
             loss = 1.0 - cos_sim.mean()
-        else:       
-                                                         
-            loss = F.mse_loss(learned_features, zeroshot_features)
-            
+        else:                                                        
+            loss = F.mse_loss(learned_features, zeroshot_features) 
         return loss
 
 
 class RelationalKnowledgeGuidedLoss(nn.Module):
-       
-
     def __init__(self, mode="mse", temperature=1.0, detach_target=True):
         super().__init__()
         assert mode in ["mse", "kl"], f"Unknown relation mode: {mode}"
@@ -40,21 +32,17 @@ class RelationalKnowledgeGuidedLoss(nn.Module):
         self.temperature = temperature
         self.detach_target = detach_target
 
-    def _build_relation_matrix(self, features):
-           
+    def _build_relation_matrix(self, features):    
         features = F.normalize(features, p=2, dim=-1)
         sim_matrix = torch.matmul(features, features.t())
         return sim_matrix
 
-    def forward(self, learned_features, zeroshot_features):
-           
+    def forward(self, learned_features, zeroshot_features):       
         sim_learned = self._build_relation_matrix(learned_features)
         sim_zeroshot = self._build_relation_matrix(zeroshot_features)
-
         if self.detach_target:
             sim_zeroshot = sim_zeroshot.detach()
-
-                                                                         
+                                                                     
         C = sim_learned.size(0)
         eye = torch.eye(C, device=sim_learned.device, dtype=torch.bool)
         sim_learned = sim_learned.masked_fill(eye, 0.0)

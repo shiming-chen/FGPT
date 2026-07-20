@@ -55,23 +55,7 @@ from .fgpt_loss import (
     MarginBasedSemanticAnchoringLoss,
     InterClassPrototypeDiversificationLoss
 )
-CUSTOM_TEMPLATES_FGPT = {
-    "OxfordPets": "a photo of a {}, a type of pet.",
-    "OxfordFlowers": "a photo of a {}, a type of flower.",
-    "FGVCAircraft": "a photo of a {}, a type of aircraft.",
-    "DescribableTextures": "a photo of a {}, a type of a texture.",
-    "EuroSAT": "a photo of a centered satellite photo of {}.",
-    "StanfordCars": "a photo of a {}.",
-    "Food101": "a photo of a {}, a type of food.",
-    "SUN397": "a photo of a {}.",
-    "Caltech101": "a photo of a {}.",
-    "UCF101": "a photo of a {}.",
-    "ImageNet": "a photo of a {}.",
-    "ImageNetSketch": "a photo of a {}.",
-    "ImageNetV2": "a photo of a {}.",
-    "ImageNetA": "a photo of a {}.",
-    "ImageNetR": "a photo of a {}.",
-}
+from templates.fgpt_templates import CUSTOM_TEMPLATES_FGPT
 
 
 class TextEncoder(nn.Module):

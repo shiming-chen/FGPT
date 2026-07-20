@@ -1,5 +1,6 @@
 # FGPT
 Fine-Grained Knowledge Guided Prompt Tuning for Vision-Language Model
+
 Official PyTorch implementation
 
 # Data Preparation
